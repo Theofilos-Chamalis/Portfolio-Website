@@ -74,8 +74,11 @@
       }
     });
 
-    // Sticky nav + mobile menu (requires stickUp)
-    if ($.fn.stickUp) {
+    // Sticky nav + mobile menu (requires stickUp; retry if plugin not ready yet)
+    function initStickUp() {
+      if (!$.fn.stickUp || $(".navbar-wrapper").hasClass("stuckMenu")) {
+        return !!$.fn.stickUp;
+      }
       $(".navbar-wrapper").stickUp({
         parts: {
           0: "banner",
@@ -90,6 +93,16 @@
         itemHover: "active",
         topMargin: "auto"
       });
+      return true;
+    }
+    if (!initStickUp()) {
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries += 1;
+        if (initStickUp() || tries > 40) {
+          clearInterval(timer);
+        }
+      }, 50);
     }
 
     $(".navbar.navbar-inverse.navbar-static-top a").on("click", function () {

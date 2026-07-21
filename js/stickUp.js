@@ -1,1 +1,109 @@
-jQuery(function(a){a(document).ready(function(){var c=[],d=[],e=0,f="",g="",h="",i=null,j=0,k=0,l=0,m=0;a(window).scroll(function(b){var c=a(this).scrollTop();f=c>e?"down":"up",e=c}),a.fn.stickUp=function(b){a(this).addClass("stuckMenu");var c=0;if(null!=b){for(var e in b.parts)b.parts.hasOwnProperty(e)&&(d[c]=b.parts[c],c++);0==c&&console.log("error:needs arguments"),g=b.itemClass,h=b.itemHover,null!=b.topMargin?"auto"==b.topMargin?m=parseInt(a(".stuckMenu").css("margin-top")):isNaN(b.topMargin)&&b.topMargin.search("px")>0?m=parseInt(b.topMargin.replace("px","")):isNaN(parseInt(b.topMargin))?(console.log("incorrect argument, ignored."),m=0):m=parseInt(b.topMargin):m=0,i=a("."+g).size()}j=parseInt(a(this).height()),k=parseInt(a(this).css("margin-bottom")),l=parseInt(a(this).next().closest("div").css("margin-top")),vartop=parseInt(a(this).offset().top)},a(document).on("scroll",function(){function e(b){contentView=.4*a("#"+d[b]).height(),testView=c[b]-contentView,varscroll>testView?(a("."+g).removeClass(h),a("."+g+":eq("+b+")").addClass(h)):varscroll<100&&(a("."+g).removeClass(h),a("."+g+":eq(0)").addClass(h))}if(varscroll=parseInt(a(document).scrollTop()),null!=i)for(var b=0;b<i;b++)c[b]=a("#"+d[b]).offset().top,"down"==f&&varscroll>c[b]-100&&varscroll<c[b]+100&&(a("."+g).removeClass(h),a("."+g+":eq("+b+")").addClass(h)),"up"==f&&e(b);vartop<varscroll+m&&(a(".wrapper").addClass("spHeight"),a(".stuckMenu").addClass("isStuck"),a(".stuckMenu").next().closest("div").css({"margin-top":j+k+l+"px"},10),a(".stuckMenu").css("position","fixed"),a(".isStuck").css({top:"0px"},10,function(){})),varscroll+m<vartop&&(a(".wrapper").removeClass("spHeight"),a(".stuckMenu").removeClass("isStuck"),a(".stuckMenu").next().closest("div").css({"margin-top":l+"px"},10),a(".stuckMenu").css("position","relative"))})})});
+/*! stickUp - sticky section nav (fixed nested-ready race with deferred scripts) */
+(function ($) {
+  "use strict";
+
+  var sectionTops = [];
+  var partIds = [];
+  var lastScroll = 0;
+  var scrollDir = "";
+  var itemClass = "";
+  var itemHover = "";
+  var menuItemCount = null;
+  var menuHeight = 0;
+  var menuMarginBottom = 0;
+  var nextMarginTop = 0;
+  var topMargin = 0;
+  var stickTriggerY = 0;
+
+  $(window).on("scroll", function () {
+    var top = $(this).scrollTop();
+    scrollDir = top > lastScroll ? "down" : "up";
+    lastScroll = top;
+  });
+
+  $.fn.stickUp = function (options) {
+    var $menu = $(this);
+    $menu.addClass("stuckMenu");
+
+    var partCount = 0;
+    if (options != null) {
+      for (var key in options.parts) {
+        if (options.parts.hasOwnProperty(key)) {
+          partIds[partCount] = options.parts[partCount];
+          partCount++;
+        }
+      }
+      if (partCount === 0) {
+        console.log("error:needs arguments");
+      }
+      itemClass = options.itemClass;
+      itemHover = options.itemHover;
+      if (options.topMargin != null) {
+        if (options.topMargin === "auto") {
+          topMargin = parseInt($(".stuckMenu").css("margin-top"), 10) || 0;
+        } else if (isNaN(options.topMargin) && String(options.topMargin).search("px") > 0) {
+          topMargin = parseInt(String(options.topMargin).replace("px", ""), 10) || 0;
+        } else if (isNaN(parseInt(options.topMargin, 10))) {
+          console.log("incorrect argument, ignored.");
+          topMargin = 0;
+        } else {
+          topMargin = parseInt(options.topMargin, 10);
+        }
+      } else {
+        topMargin = 0;
+      }
+      menuItemCount = $("." + itemClass).size();
+    }
+
+    menuHeight = parseInt($menu.height(), 10) || 0;
+    menuMarginBottom = parseInt($menu.css("margin-bottom"), 10) || 0;
+    nextMarginTop = parseInt($menu.next().closest("div").css("margin-top"), 10) || 0;
+    stickTriggerY = parseInt($menu.offset().top, 10) || 0;
+    return this;
+  };
+
+  $(document).on("scroll", function () {
+    var scrollTop = parseInt($(document).scrollTop(), 10) || 0;
+
+    function highlightByProgress(index) {
+      var contentView = 0.4 * $("#" + partIds[index]).height();
+      var testView = sectionTops[index] - contentView;
+      if (scrollTop > testView) {
+        $("." + itemClass).removeClass(itemHover);
+        $("." + itemClass + ":eq(" + index + ")").addClass(itemHover);
+      } else if (scrollTop < 100) {
+        $("." + itemClass).removeClass(itemHover);
+        $("." + itemClass + ":eq(0)").addClass(itemHover);
+      }
+    }
+
+    if (menuItemCount != null) {
+      for (var i = 0; i < menuItemCount; i++) {
+        var $section = $("#" + partIds[i]);
+        if (!$section.length) {
+          continue;
+        }
+        sectionTops[i] = $section.offset().top;
+        if (scrollDir === "down" && scrollTop > sectionTops[i] - 100 && scrollTop < sectionTops[i] + 100) {
+          $("." + itemClass).removeClass(itemHover);
+          $("." + itemClass + ":eq(" + i + ")").addClass(itemHover);
+        }
+        if (scrollDir === "up") {
+          highlightByProgress(i);
+        }
+      }
+    }
+
+    if (stickTriggerY < scrollTop + topMargin) {
+      $(".wrapper").addClass("spHeight");
+      $(".stuckMenu").addClass("isStuck").css("position", "fixed");
+      $(".stuckMenu").next().closest("div").css({ "margin-top": menuHeight + menuMarginBottom + nextMarginTop + "px" });
+      $(".isStuck").css({ top: "0px" });
+    }
+    if (scrollTop + topMargin < stickTriggerY) {
+      $(".wrapper").removeClass("spHeight");
+      $(".stuckMenu").removeClass("isStuck").css("position", "relative");
+      $(".stuckMenu").next().closest("div").css({ "margin-top": nextMarginTop + "px" });
+    }
+  });
+})(jQuery);
