@@ -1,13 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset
       xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="https://www.sitemaps.org/schemas/sitemap/0.9
             https://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 <url>
   <loc>https://www.cs.uoi.gr/~thchama/</loc>
-  <lastmod>2017-02-24T10:48:13+00:00</lastmod>
-  <changefreq>weekly</changefreq>
+  <lastmod>2026-07-21</lastmod>
+  <changefreq>monthly</changefreq>
   <priority>1.00</priority>
+</url>
+<url>
+  <loc>https://portfolio.evoptt.com/</loc>
+  <lastmod>2026-07-21</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.90</priority>
 </url>
 </urlset>

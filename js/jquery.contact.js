@@ -1,1 +1,39 @@
-!function(a){"use strict";jQuery(document).ready(function(){a("#cform").submit(function(){var b=a(this).attr("action");return a("#message").slideUp(750,function(){a("#message").hide(),a("#submit").before('<img src="images/ajax-loader.gif" class="contact-loader" />').attr("disabled","disabled"),a.post(b,{name:a("#name").val(),email:a("#email").val(),comments:a("#comments").val()},function(b){document.getElementById("message").innerHTML=b,a("#message").slideDown("slow"),a("#cform img.contact-loader").fadeOut("slow",function(){a(this).remove()}),a("#submit").removeAttr("disabled"),null!=b.match("success")&&a("#cform").slideUp("slow")})}),!1})})}(jQuery);
+/*! Portfolio contact form */
+(function ($) {
+	"use strict";
+	$(document).ready(function () {
+		$("#cform").submit(function () {
+			var action = $(this).attr("action");
+			$("#message").slideUp(750, function () {
+				$("#message").hide();
+				$("#submit")
+					.before('<img src="images/ajax-loader.gif" class="contact-loader" alt="" />')
+					.attr("disabled", "disabled");
+				$.post(
+					action,
+					{
+						name: $("#name").val(),
+						email: $("#email").val(),
+						comments: $("#comments").val(),
+						company_url: $("#company_url").val()
+					},
+					function (responseHtml) {
+						var $msg = $("#message");
+						$msg.empty();
+						// Server returns a small trusted HTML fragment; parse safely into the message box
+						$msg.html(responseHtml);
+						$msg.slideDown("slow");
+						$("#cform img.contact-loader").fadeOut("slow", function () {
+							$(this).remove();
+						});
+						$("#submit").removeAttr("disabled");
+						if (responseHtml && responseHtml.indexOf("success") !== -1) {
+							$("#cform").slideUp("slow");
+						}
+					}
+				);
+			});
+			return false;
+		});
+	});
+})(jQuery);
