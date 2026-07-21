@@ -12,7 +12,9 @@
 .heroCtaAlt:hover,.heroCtaAlt:focus{background:rgba(255,255,255,.12);color:#fff}
 .hp-field{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-.contactDetails a:focus,.navbar-nav a:focus,.heroCta:focus,.bntDownload:focus,.submitBnt:focus{outline:2px solid #00bdbd;outline-offset:2px}
+.contactDetails a:focus-visible,.heroCta:focus-visible,.bntDownload:focus-visible,.submitBnt:focus-visible{outline:2px solid #00bdbd;outline-offset:2px}
+.navbar.navbar-inverse.navbar-static-top a:focus{outline:none}
+.navbar.navbar-inverse.navbar-static-top a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #00bdbd}
 .isStuck{position:fixed!important;top:0;left:0;width:100%;z-index:999}
 .technical .skillsRow{margin-left:-15px;margin-right:-15px}
 .technical .skillsArea{float:left;padding-left:15px;padding-right:15px;box-sizing:border-box;min-height:300px}
