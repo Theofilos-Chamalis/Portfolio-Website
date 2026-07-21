@@ -16,4 +16,4 @@ Upload the contents of this repo (the `public_html` tree) to the university acco
 
 ## Version
 
-1.1
+1.2
