@@ -1,13 +1,19 @@
 # Portfolio-Website
-A simple portfolio website written with HTML/CSS/JS using jQuery, Bootstrap and PHP to showcase a part of my previous projects.
 
-Visit it at: <a href="https://www.cs.uoi.gr/~thchama" target="_blank"> https://www.cs.uoi.gr/~thchama</a>
+Personal portfolio for Theofilos Chamalis. Static HTML/CSS/JS with jQuery, Bootstrap 3, and a small PHP contact form.
 
-## Terms of use
-Feel free to fork it & create your own portofolio by adding experience, education, skills or any important information of your career.
+Live:
+- https://www.cs.uoi.gr/~thchama
+- https://portfolio.evoptt.com
+
+## Deploy
+
+Upload the contents of this repo (the `public_html` tree) to the university account over SFTP. PHP needs `mail()` for the contact form.
 
 ## Author
+
 [Theofilos Chamalis](https://github.com/Theofilos-Chamalis)
 
 ## Version
-1.0
+
+1.1
