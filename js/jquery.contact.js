@@ -7,7 +7,7 @@
 			$("#message").slideUp(750, function () {
 				$("#message").hide();
 				$("#submit")
-					.before('<img src="images/ajax-loader.gif" class="contact-loader" alt="" />')
+					.before('<img src="images/ajax-loader.webp" class="contact-loader" alt="" />')
 					.attr("disabled", "disabled");
 				$.post(
 					action,
