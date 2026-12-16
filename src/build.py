@@ -2,6 +2,7 @@
 
 Needs only Python 3. CSS and JavaScript are inlined, so each page is a single request plus images and the font.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -36,8 +37,22 @@ def minify_html(html):
     return re.sub(r"\s*\n\s*", "\n", html)
 
 
+def add_versions(page):
+    """Adds ?v=<content hash> to local files, so browsers can keep them for a year and still see every change."""
+
+    def versioned(match):
+        path = match[0]
+        return f"{path}?v={hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:8]}"
+
+    return re.sub(r"(?<![\w/.-])(?:(?:img|images|fonts)/[\w.-]+|favicon\.ico)", versioned, page)
+
+
 def json_ld(data):
     return f'<script type="application/ld+json">{data}</script>'
+
+
+def inline_script(*files):
+    return f'<script>{"".join(minify_js(read(f"scripts/{file}")) for file in files)}</script>'
 
 
 def render(template, values):
@@ -50,6 +65,7 @@ def render(template, values):
     missing = re.findall(r"{{\w+}}", page)
     if missing:
         raise ValueError(f"{template} has placeholders with no value: {missing}")
+    page = add_versions(page)
     (ROOT / template).write_text(page, encoding="utf-8")
     print(f"{template}: {len(page.encode())} bytes")
 
@@ -64,7 +80,7 @@ def main():
     render("index.html", {
         **shared,
         "STRUCTURED_DATA": json_ld(structured_data.HOME),
-        "CONTACT_SCRIPT": f'<script>{minify_js(read("scripts/contact-form.js"))}</script>',
+        "SCRIPTS": inline_script("navigation.js", "contact-form.js"),
         "PRODUCT_SHOT": partials.product_shot(lazy=True),
         "JOBS": "".join(map(partials.job, content["jobs"])),
         "EARLIER_JOBS": "".join(map(partials.job, content["earlier_jobs"])),

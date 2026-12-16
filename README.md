@@ -19,7 +19,7 @@ python3 src/build.py
 | `src/content.json` | Jobs, projects, open source and skills |
 | `src/templates/` | Page text and metadata |
 | `src/styles/site.css` | Styles, inlined into both pages |
-| `src/scripts/contact-form.js` | Contact form, inlined into the home page |
+| `src/scripts/` | Section links and the contact form, inlined into the home page |
 | `src/structured_data.py` | Schema.org data for search engines |
 | `src/partials.py` | HTML for jobs, projects, repositories and the footer |
 | `src/cv/cv.typ` | The CV |
