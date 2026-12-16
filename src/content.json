@@ -6,7 +6,14 @@
       "period": "Oct 2026 to present",
       "role": "Senior Full Stack AI Developer · Oslo, remote",
       "summary": "I work across Nova and Aurora, which lawyers use to analyse documents and automate their work. I built Scheduled from end to end, along with integrations that file AI results into law firms’ document management systems, and shipped its worker to staging, production and customer environments.",
-      "stack": "Python, FastAPI, LangGraph, PostgreSQL, Next.js, Kubernetes, ArgoCD, Helm"
+      "stack": "Python, FastAPI, LangGraph, PostgreSQL, Next.js, Kubernetes, ArgoCD, Helm",
+      "place": {
+        "city": "Oslo",
+        "name": "Newcode",
+        "lon": 10.75,
+        "lat": 59.91,
+        "label": "above"
+      }
     },
     {
       "company": "Evolvium Solutions (EVO PTT)",
@@ -16,7 +23,14 @@
       "summary": "I bootstrapped the company and built EVO PTT from the first line of code into a profitable product. Since 2023 a team runs daily operations, while I lead the architecture and keep building the platform.",
       "figure": "150+",
       "figure_label": "companies on private servers",
-      "stack": "Node.js, TypeScript, Vue, Next.js, MongoDB, Docker, Android"
+      "stack": "Node.js, TypeScript, Vue, Next.js, MongoDB, Docker, Android",
+      "place": {
+        "city": "Sofia",
+        "name": "EVO PTT",
+        "lon": 23.32,
+        "lat": 42.7,
+        "label": "right"
+      }
     },
     {
       "company": "Vee, AI for Good",
@@ -24,7 +38,14 @@
       "period": "Sep 2024 to Sep 2026",
       "role": "Team Lead, Senior Full Stack Developer · New York, remote",
       "summary": "Promoted to team lead after four months, I led 3 developers on Donna, an AI agent for nonprofits, and designed its core architecture of event-driven microservices. I also built and extended Maggie, the AI agent that runs nonprofits’ social media.",
-      "stack": "Next.js, Node.js, NestJS, GraphQL, Google Cloud (GKE), ArgoCD, Terraform"
+      "stack": "Next.js, Node.js, NestJS, GraphQL, Google Cloud (GKE), ArgoCD, Terraform",
+      "place": {
+        "city": "New York",
+        "name": "Vee",
+        "lon": -74.0,
+        "lat": 40.71,
+        "label": "below"
+      }
     },
     {
       "company": "EF Education First",
@@ -34,7 +55,14 @@
       "summary": "Web applications for more than 500,000 users. On the rebranded Destination Pages we cut load times by 32%, made page builds 4 times faster and took about 0.5 seconds off mean API latency.",
       "figure": "32%",
       "figure_label": "faster page loads",
-      "stack": "Next.js, TypeScript, Tailwind CSS, Node.js, AWS, Terraform, Storyblok"
+      "stack": "Next.js, TypeScript, Tailwind CSS, Node.js, AWS, Terraform, Storyblok",
+      "place": {
+        "city": "Zurich",
+        "name": "EF",
+        "lon": 8.54,
+        "lat": 47.38,
+        "label": "above"
+      }
     },
     {
       "company": "Crowdlinker",
@@ -43,7 +71,14 @@
       "summary": "Web and mobile apps for MLSE (engagement up about 20%), Yumba (restaurant orders up about 16%) and Omstars (retention up about 25%), from the frontend to the microservices behind it.",
       "figure": "+25%",
       "figure_label": "user retention for Omstars",
-      "stack": "Next.js, React Native, TypeScript, Node.js, AWS Serverless"
+      "stack": "Next.js, React Native, TypeScript, Node.js, AWS Serverless",
+      "place": {
+        "city": "Toronto",
+        "name": "Crowdlinker",
+        "lon": -79.38,
+        "lat": 43.65,
+        "label": "above"
+      }
     },
     {
       "company": "VieConnect",
@@ -52,7 +87,14 @@
       "summary": "I led development of SECCO, a connected care platform: web app, mobile app, event-driven backend and a metrics collector on small devices in each home. Team lead from June 2018, I hired and managed 8 developers and ran CI/CD and IT.",
       "figure": "80+",
       "figure_label": "nursing homes in France",
-      "stack": "React, React Native, Node.js, AWS Lambda, Raspberry Pi"
+      "stack": "React, React Native, Node.js, AWS Lambda, Raspberry Pi",
+      "place": {
+        "city": "Toulouse",
+        "name": "VieConnect",
+        "lon": 1.44,
+        "lat": 43.6,
+        "label": "left"
+      }
     }
   ],
   "earlier_jobs": [

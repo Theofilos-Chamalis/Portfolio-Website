@@ -22,6 +22,8 @@ python3 src/build.py
 | `src/scripts/` | Section links and the contact form, inlined into the home page |
 | `src/structured_data.py` | Schema.org data for search engines |
 | `src/partials.py` | HTML for jobs, projects, repositories and the footer |
+| `src/world_map.py` | The map at the top. Its cities are the `place` of each job in `content.json` |
+| `src/land-dots.json` | The dotted land, made once by `src/make_land_dots.js` |
 | `src/cv/cv.typ` | The CV |
 
 Build the CV with [Typst](https://typst.app) and the Arial font: `typst compile src/cv/cv.typ Theofilos_Chamalis_CV-2026.pdf`

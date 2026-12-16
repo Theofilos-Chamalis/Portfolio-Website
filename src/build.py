@@ -9,6 +9,7 @@ from pathlib import Path
 
 import partials
 import structured_data
+from world_map import world_map
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -81,6 +82,7 @@ def main():
         **shared,
         "STRUCTURED_DATA": json_ld(structured_data.HOME),
         "SCRIPTS": inline_script("navigation.js", "contact-form.js"),
+        "MAP": world_map(content["jobs"]),
         "PRODUCT_SHOT": partials.product_shot(lazy=True),
         "JOBS": "".join(map(partials.job, content["jobs"])),
         "EARLIER_JOBS": "".join(map(partials.job, content["earlier_jobs"])),

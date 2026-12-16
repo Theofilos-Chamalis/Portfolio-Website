@@ -1,4 +1,5 @@
 """HTML for the repeated parts of the pages. Text comes from content.json and is escaped here."""
+import re
 from html import escape
 
 GITHUB = "https://github.com/Theofilos-Chamalis/"
@@ -13,6 +14,10 @@ def link(name, url):
     return f'<a href="{escape(url)}">{text(name)}</a>' if url else text(name)
 
 
+def slug(value):
+    return re.sub(r"\W+", "-", value.lower()).strip("-")
+
+
 def job(item):
     stack = f'<p class="stack">Built with {text(item["stack"])}</p>' if "stack" in item else ""
     figure = ""
@@ -22,9 +27,9 @@ def job(item):
             f'<span>{text(item["figure_label"])}</span></div>'
         )
     return (
-        f'<li><span class="when">{text(item["period"])}</span>'
-        f'<div><h3>{link(item["company"], item.get("url"))}</h3>'
-        f'<p class="role">{text(item["role"])}</p><p>{text(item["summary"])}</p>{stack}</div>{figure}</li>'
+        f'<li id="{slug(item["company"])}"><div><h3>{link(item["company"], item.get("url"))}</h3>'
+        f'<p class="role">{text(item["role"])}</p><span class="when">{text(item["period"])}</span></div>'
+        f'<div><p>{text(item["summary"])}</p>{stack}</div>{figure}</li>'
     )
 
 

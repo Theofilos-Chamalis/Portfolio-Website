@@ -36,6 +36,7 @@
   --red: #d92b27;
   --deep: #14163a;
   --peri: #8f9aff;
+  --indigo: #4a55c4;
 }
 
 /* Base. The root size grows on wide screens and lengths are in rem, so the page scales up to 4K. */
@@ -81,15 +82,15 @@ h2 {
   font-family: Archivo, AH, AF, Arial, sans-serif;
   font-stretch: 118%;
   font-weight: 750;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.015em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.375rem, 6vw, 4.25rem);
+  font-size: clamp(2.375rem, 5.2vw, 4rem);
 }
 h2 {
-  font-size: clamp(1.8125rem, 3.9vw, 2.875rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
 }
 h3 {
   font-size: 1.25rem;
@@ -103,6 +104,14 @@ p {
 a {
   color: var(--link);
   text-underline-offset: 3px;
+}
+h3 a,
+.repos a {
+  text-decoration: none;
+}
+h3 a:hover,
+.repos a:hover {
+  text-decoration: underline;
 }
 img,
 svg {
@@ -118,7 +127,7 @@ svg {
 
 /* Layout */
 .band {
-  padding: clamp(3.25rem, 7vw, 6.25rem) max(5vw, 1.125rem);
+  padding: clamp(3rem, 6.5vw, 6rem) max(5vw, 1.125rem);
 }
 .in {
   max-width: 75rem;
@@ -221,32 +230,124 @@ nav a:first-child {
 
 /* Hero */
 .hero {
-  padding-block: 0;
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
   overflow: hidden;
 }
 .hero .in {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) min(26.875rem, 36vw);
-  gap: clamp(1.75rem, 5vw, 4.5rem);
-  align-items: end;
-}
-.intro {
-  align-self: center;
-  padding-block: clamp(2.5rem, 6vw, 6rem);
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
 }
 .intro .lead {
-  margin-top: 1.25rem;
+  margin-top: 1.125rem;
   max-width: 46ch;
 }
 .intro .row {
-  margin-top: 1.875rem;
+  margin-top: 1.75rem;
 }
-.portrait {
+
+/* Map. The land fades out at the edges, so the crop does not show. */
+.map {
+  margin: 0 -4vw 2rem 0;
+}
+.world {
+  position: relative;
+}
+.land {
   width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: 1.25rem 1.25rem 0 0;
-  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+  fill: none;
+  stroke: #3d4590;
+  stroke-width: 7.5;
+  stroke-linecap: round;
+  mask: linear-gradient(90deg, #0000 1%, #000 14% 92%, #0000), linear-gradient(#0000, #000 16% 72%, #0000 98%);
+  mask-composite: intersect;
+}
+.world li svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  fill: #fff;
+}
+.world li path {
+  fill: none;
+  stroke: var(--peri);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  animation: draw 1.2s ease-out backwards;
+}
+.world li:is(:hover, :focus-within) path {
+  stroke: #fff;
+  stroke-width: 4;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.world a,
+.home p {
+  position: absolute;
+  color: #cdd2f5;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+  text-shadow:
+    0 0 0.25rem var(--deep),
+    0 0 0.25rem var(--deep),
+    0 0 0.5rem var(--deep);
+}
+.world a:hover {
+  color: #fff;
+}
+.world b {
+  display: block;
+  color: #fff;
+}
+.above {
+  transform: translate(-50%, calc(-100% - 0.5rem));
+  text-align: center;
+}
+.below {
+  transform: translate(-50%, 0.5rem);
+  text-align: center;
+}
+.left {
+  transform: translate(calc(-100% - 0.75rem), -35%);
+  text-align: right;
+}
+.right {
+  transform: translate(0.75rem, -70%);
+}
+.home {
+  --size: clamp(6.5rem, 10.5vw, 9.5rem);
+  position: absolute;
+  width: var(--size);
+  transform: translate(-50%, 0.875rem);
+}
+.home::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.5rem;
+  width: 1.75rem;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 0.125rem;
+  transform: translateX(-50%) rotate(45deg);
+}
+.home img {
+  position: relative;
+  border-radius: 50%;
+  border: 0.25rem solid #fff;
+  background: var(--indigo);
+}
+.home p {
+  right: calc(100% + 0.75rem);
+  top: 38%;
+  text-align: right;
 }
 
 /* Sections */
@@ -262,10 +363,10 @@ nav a:first-child {
   align-items: flex-start;
 }
 .three h2 {
-  font-size: clamp(1.4375rem, 2vw, 1.6875rem);
+  font-size: 1.375rem;
 }
 .links {
-  font-weight: 700;
+  font-weight: 600;
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem 1.375rem;
@@ -280,12 +381,7 @@ nav a:first-child {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.75rem, 5vw, 4.5rem);
 }
-.red {
-  background: var(--red);
-  color: #fff;
-  --link: #fff;
-}
-.red .two {
+.showcase .two {
   align-items: center;
 }
 
@@ -297,7 +393,7 @@ nav a:first-child {
 .shot > :first-child {
   border-radius: 0.625rem;
   width: 92%;
-  box-shadow: 0 0.875rem 2.125rem #5a0b0966;
+  box-shadow: 0 0.875rem 2.5rem #05061599;
 }
 .shot .phone {
   position: absolute;
@@ -312,14 +408,15 @@ nav a:first-child {
   gap: 1.5rem;
   margin-top: clamp(2rem, 4vw, 3.5rem);
   padding-top: 1.625rem;
-  border-top: 2px solid #ffffff73;
+  border-top: 1px solid var(--line);
 }
 .figures dt {
   font-size: 0.9375rem;
+  color: var(--mut);
 }
 .figures dd,
 .big {
-  font-size: clamp(1.75rem, 3.6vw, 2.875rem);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
   font-weight: 750;
   font-stretch: 118%;
   line-height: 1.1;
@@ -335,37 +432,37 @@ nav a:first-child {
 .jobs {
   margin-top: clamp(1.5rem, 3vw, 2.75rem);
 }
-.jobs li {
+.jobs li,
+.repos li {
   display: grid;
-  grid-template-columns: 9.375rem minmax(0, 1fr) 11.875rem;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
   gap: 0.5rem 2.25rem;
   padding: 1.75rem 0;
   border-top: 1px solid var(--line);
 }
-.jobs time,
-.jobs .when {
-  font-size: 0.9375rem;
-  color: var(--mut);
-  line-height: 1.75;
+.jobs li:has(.figure) {
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) 9.5rem;
 }
 .jobs .role {
   font-weight: 600;
   color: var(--mut);
-  margin-bottom: 0.625rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  margin: 0.125rem 0 0.25rem;
+}
+.jobs :is(.when, .stack, .figure span) {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--mut);
 }
 .jobs .stack {
-  font-size: 0.9375rem;
-  color: var(--mut);
-  margin-top: 0.5rem;
+  margin-top: 0.625rem;
 }
 .jobs .big {
-  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-size: 1.75rem;
   color: var(--link);
 }
-.jobs .big + span {
-  font-size: 0.9375rem;
-  color: var(--mut);
-  display: block;
+.jobs .figure span {
   line-height: 1.4;
 }
 details {
@@ -407,11 +504,7 @@ details .jobs {
   margin-top: 2rem;
 }
 .repos li {
-  display: grid;
-  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
-  gap: 0.25rem 2.25rem;
   padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
 }
 .repos a {
   font-size: 1.25rem;
@@ -485,7 +578,7 @@ button {
   left: -9999px;
 }
 .contact-list {
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
   margin-top: 1.375rem;
 }
 .contact-list li {
@@ -502,8 +595,6 @@ footer {
 }
 footer a {
   color: #fff;
-  margin-right: 1.125rem;
-  display: inline-block;
   line-height: 2rem;
 }
 time {
@@ -514,6 +605,11 @@ footer .in {
   flex-wrap: wrap;
   gap: 0.5rem 1.875rem;
   justify-content: space-between;
+}
+footer .in > :last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
 }
 
 /* EVO PTT article */
@@ -544,17 +640,28 @@ footer .in {
 
 /* Smaller screens, motion and print */
 @media (max-width: 1000px) {
+  .hero .in,
   .three {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .map {
+    margin: 0 0 2.5rem;
   }
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jobs li {
-    grid-template-columns: 9.25rem minmax(0, 1fr);
+  .jobs li,
+  .jobs li:has(.figure) {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
   }
   .jobs .figure {
     grid-column: 2;
+    display: flex;
+    gap: 0.625rem;
+    align-items: baseline;
+  }
+  .jobs .big {
+    font-size: 1.375rem;
   }
 }
 @media (max-width: 860px) {
@@ -564,19 +671,13 @@ footer .in {
 }
 @media (max-width: 720px) {
   .two,
+  .jobs li,
+  .jobs li:has(.figure),
   .repos li {
     grid-template-columns: minmax(0, 1fr);
   }
-  .hero .in {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-  }
-  .intro {
-    padding-block: 2.25rem 1.875rem;
-  }
-  .portrait {
-    width: 78%;
-    margin: 0 auto;
+  .jobs .figure {
+    grid-column: 1;
   }
   nav .wide-only {
     display: none;
@@ -589,18 +690,76 @@ footer .in {
     margin-right: 0;
     padding-right: 0;
   }
+  .row .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    white-space: nowrap;
+  }
+  form .btn {
+    justify-self: stretch;
+    justify-content: center;
+  }
+
   .figures {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .jobs li {
+  .projects {
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
   }
-  .jobs .figure {
-    grid-column: 1;
-    margin-top: 0.5rem;
+  .projects li {
+    display: grid;
+    grid-template: auto 1fr / 38% minmax(0, 1fr);
+    gap: 0 1rem;
+  }
+  .projects img {
+    grid-row: 1 / 3;
+    aspect-ratio: 4/3;
+    margin: 0;
+  }
+  .projects h3 {
+    font-size: 1.0625rem;
   }
   .skills div {
     grid-template-columns: 6rem minmax(0, 1fr);
+  }
+  footer .in {
+    flex-direction: column;
+  }
+}
+/* Phones get a close-up of Europe. Lines to far cities leave at the left edge, with their labels there. */
+@media (max-width: 560px) {
+  .map {
+    --zoom: 2.7;
+    margin: -0.75rem calc(0px - max(5vw, 1.125rem)) 0;
+    height: calc(94vw + 3rem);
+    overflow: hidden;
+  }
+  .world {
+    width: calc(100% * var(--zoom));
+    left: calc(100% - 100% * var(--zoom));
+    top: -28vw;
+  }
+  .land {
+    stroke-width: 6;
+    mask: linear-gradient(#0000 20%, #000 34% 76%, #0000 96%);
+  }
+  .world li path {
+    stroke-width: 1.5;
+  }
+  .world .left {
+    text-align: center;
+    transform: translate(-50%, 0.5rem);
+  }
+  .world .far {
+    left: calc(100% - 100% / var(--zoom) + 0.75rem) !important;
+    top: var(--edge) !important;
+    text-align: left;
+    transform: translateY(calc(-100% - 0.25rem));
+  }
+  .world .far.above {
+    transform: translateY(calc(-200% - 0.5rem));
   }
 }
 @media (max-width: 350px) {
@@ -610,27 +769,29 @@ footer .in {
   nav .in {
     gap: 0.25rem 0.5rem;
   }
-}
-@media (max-width: 460px) {
-  .projects {
-    grid-template-columns: minmax(0, 1fr);
+  .world a {
+    font-size: 0.8125rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .world li path {
+    animation: none;
+  }
 }
 @media print {
   nav,
-  form {
+  form,
+  .map {
     display: none;
   }
-  .dark,
-  .red {
+  .dark {
     background: none;
     color: #000;
     --link: #000;
+    --mut: #000;
   }
 }
 .no-break {
