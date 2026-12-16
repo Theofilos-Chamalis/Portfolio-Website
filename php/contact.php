@@ -1,80 +1,53 @@
 <?php
+// Contact form. The same form on portfolio.evoptt.com (no PHP there) posts here too.
+header('Content-Type: text/html; charset=utf-8');
+header('Access-Control-Allow-Origin: https://portfolio.evoptt.com');
+header('X-Robots-Tag: noindex');
 
-if (!$_POST) {
+function finish($message, $ok = false) {
+	echo '<div class="' . ($ok ? 'success' : 'error_message') . '"><p>' . $message . '</p></div>';
 	exit;
 }
-
-function isEmail($email) {
-	return (bool) filter_var($email, FILTER_VALIDATE_EMAIL);
+function field($key) {
+	return isset($_POST[$key]) && is_string($_POST[$key]) ? trim($_POST[$key]) : '';
 }
 
-function clean_header_value($value) {
-	return trim(str_replace(array("\r", "\n", "%0a", "%0d"), '', $value));
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	http_response_code(405);
+	finish('Please use the contact form.');
+}
+// Honeypot: people never see this field, bots fill it in
+if (field('company_url') !== '') {
+	finish('Unable to send the message.');
 }
 
-if (!defined("PHP_EOL")) {
-	define("PHP_EOL", "\r\n");
+$name     = str_replace(array("\r", "\n"), ' ', field('name'));
+$email    = field('email');
+$comments = field('comments');
+
+if ($name === '') finish('Please enter your name.');
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) finish('Please enter a valid email address.');
+if ($comments === '') finish('Please enter your message.');
+if (strlen($name) > 240 || strlen($email) > 200 || strlen($comments) > 10000) {
+	finish('Your message is too long. Please shorten it and try again.');
 }
 
-// Honeypot: bots fill this hidden field
-if (!empty($_POST['company_url'])) {
-	echo '<div class="error_message">Unable to send message.</div>';
-	exit();
+// Sent from the account on this server, so mail providers do not see a forged Gmail sender.
+// Replying goes to the visitor.
+$to      = 'theofxam@gmail.com';
+$from    = 'thchama@cs.uoi.gr';
+$subject = '=?UTF-8?B?' . base64_encode('Portfolio contact from ' . $name) . '?=';
+$body    = "Name: $name\nEmail: $email\n\n$comments\n";
+$headers = implode("\n", array(
+	"From: Portfolio contact <$from>",
+	"Reply-To: $email",
+	'MIME-Version: 1.0',
+	'Content-Type: text/plain; charset=utf-8',
+	'Content-Transfer-Encoding: base64',
+));
+
+if (mail($to, $subject, chunk_split(base64_encode($body), 76, "\n"), $headers, "-f$from")) {
+	finish('Thank you, ' . htmlspecialchars($name, ENT_QUOTES, 'UTF-8') . '. Your message was sent.', true);
 }
-
-$name     = isset($_POST['name']) ? trim($_POST['name']) : '';
-$email    = isset($_POST['email']) ? trim($_POST['email']) : '';
-$comments = isset($_POST['comments']) ? trim($_POST['comments']) : '';
-
-if ($name === '') {
-	echo '<div class="error_message">You must enter your name.</div>';
-	exit();
-} else if ($email === '') {
-	echo '<div class="error_message">Please enter a valid email address.</div>';
-	exit();
-} else if (!isEmail($email)) {
-	echo '<div class="error_message">You have entered an invalid e-mail address. Please try again.</div>';
-	exit();
-}
-
-if ($comments === '') {
-	echo '<div class="error_message">Please enter your message.</div>';
-	exit();
-}
-
-if (strlen($name) > 120 || strlen($email) > 200 || strlen($comments) > 5000) {
-	echo '<div class="error_message">Your message is too long. Please shorten it and try again.</div>';
-	exit();
-}
-
-$address = "theofxam@gmail.com";
-
-$safe_name  = clean_header_value($name);
-$safe_email = clean_header_value($email);
-
-$e_subject = 'Portfolio contact from ' . $safe_name;
-
-$e_body    = "You have been contacted via your portfolio website." . PHP_EOL . PHP_EOL;
-$e_content = $comments . PHP_EOL . PHP_EOL;
-$e_reply   = "Reply to: " . $safe_email . " (" . $safe_name . ")" . PHP_EOL;
-
-$msg = wordwrap($e_body . $e_content . $e_reply, 70);
-
-// Fixed From address avoids header injection; Reply-To lets you answer the sender
-$headers  = "From: Portfolio Contact <" . $address . ">" . PHP_EOL;
-$headers .= "Reply-To: " . $safe_email . PHP_EOL;
-$headers .= "MIME-Version: 1.0" . PHP_EOL;
-$headers .= "Content-type: text/plain; charset=utf-8" . PHP_EOL;
-$headers .= "Content-Transfer-Encoding: quoted-printable" . PHP_EOL;
-
-if (mail($address, $e_subject, $msg, $headers)) {
-	$display_name = htmlspecialchars($safe_name, ENT_QUOTES, 'UTF-8');
-	echo "<fieldset>";
-	echo "<div id='success_page'>";
-	echo "<h3>Email Sent Successfully.</h3>";
-	echo "<p>Thank you <strong>" . $display_name . "</strong>, your message has been submitted. I will contact you as soon as possible.</p>";
-	echo "</div>";
-	echo "</fieldset>";
-} else {
-	echo '<div class="error_message">Sorry, the message could not be sent. Please email me directly.</div>';
-}
+http_response_code(500);
+finish('The message could not be sent. Please email theofxam@gmail.com instead.');
