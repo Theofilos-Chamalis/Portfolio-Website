@@ -20,6 +20,11 @@ Contact: theofxam@gmail.com
 - Crowdlinker: Senior Full Stack Developer (Jun 2021 to Apr 2023). MLSE, Yumba, Omstars
 - VieConnect: Founding Full Stack Engineer, Team Lead (Apr 2017 to Jun 2021). SECCO, in 80+ nursing homes in France
 
+## Hire or work with me
+
+- [CV (PDF)](https://www.cs.uoi.gr/~thchama/Theofilos_Chamalis_CV-2026.pdf)
+- [Evolvium services](https://evolvium.evoptt.com/services/): web, mobile, cloud and AI products, designed, built and hosted
+
 ## EVO PTT
 
 - [EVO PTT](https://evoptt.com/): push-to-talk app for Android phones and PoC radios, with a browser dispatch console, GPS tracking and SOS alerts. In daily field use since 2017, 150+ companies, 12,000+ field users
