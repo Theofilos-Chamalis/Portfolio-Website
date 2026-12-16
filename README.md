@@ -8,22 +8,31 @@ Live:
 
 ## Edit
 
-`index.html` and `evo-ptt.html` are generated, so edit the files in `src/` and rebuild:
+`index.html` and `evo-ptt.html` are generated, so edit the files in `src/` and rebuild. You need only Python 3:
 
 ```sh
 python3 src/build.py
 ```
 
-- `src/build.py`: jobs, projects, open source, skills and structured data
-- `src/index.html`, `src/evo-ptt.html`: page text and metadata
-- `src/site.css`: styles, inlined into both pages
-- `src/cv/cv.typ`: the CV. Build it with [Typst](https://typst.app) and the Arial font: `typst compile src/cv/cv.typ Theofilos_Chamalis_CV-2026.pdf`
+| File | What it holds |
+| --- | --- |
+| `src/content.json` | Jobs, projects, open source and skills |
+| `src/templates/` | Page text and metadata |
+| `src/styles/site.css` | Styles, inlined into both pages |
+| `src/scripts/contact-form.js` | Contact form, inlined into the home page |
+| `src/structured_data.py` | Schema.org data for search engines |
+| `src/partials.py` | HTML for jobs, projects, repositories and the footer |
+| `src/cv/cv.typ` | The CV |
 
-After a content change, update the dates in `sitemap.xml`.
+Build the CV with [Typst](https://typst.app) and the Arial font: `typst compile src/cv/cv.typ Theofilos_Chamalis_CV-2026.pdf`
+
+The favicon is `images/favicon.svg`. If it changes, export `favicon.ico` (16, 32 and 48 px) and `images/apple-touch-icon.png` (180 px, square corners) from it.
+
+After a content change, update the dates in `sitemap.xml` and `UPDATED` in `src/structured_data.py`.
 
 ## Deploy
 
-Upload everything except `src/` to `public_html` on the university account over SFTP. Upload `index.html` last.
+Upload everything except `src/` to `public_html` on the university account over SFTP. Upload `index.html` last. The Apache settings for that server are in `src/server/.htaccess`; they go in `public_html` too. Cloudflare reads `_headers` instead.
 
 The contact form on both addresses posts to `php/contact.php` on the university server. Keep `googledc917b310fdfdd4c.html`: Google Search Console needs it.
 

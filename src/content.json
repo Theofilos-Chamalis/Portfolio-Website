@@ -1,0 +1,169 @@
+{
+  "jobs": [
+    {
+      "company": "Newcode",
+      "url": "https://newcode.ai/",
+      "period": "Oct 2026 to present",
+      "role": "Senior Full Stack AI Developer · Oslo, remote",
+      "summary": "I work across Nova and Aurora, which lawyers use to analyse documents and automate their work. I built Scheduled from end to end, along with integrations that file AI results into law firms’ document management systems, and shipped its worker to staging, production and customer environments.",
+      "stack": "Python, FastAPI, LangGraph, PostgreSQL, Next.js, Kubernetes, ArgoCD, Helm"
+    },
+    {
+      "company": "Evolvium Solutions (EVO PTT)",
+      "url": "https://evolvium.evoptt.com/",
+      "period": "Oct 2016 to present",
+      "role": "Founder & CTO · Sofia, remote",
+      "summary": "I bootstrapped the company and built EVO PTT from the first line of code into a profitable product. Since 2023 a team runs daily operations, while I lead the architecture and keep building the platform.",
+      "figure": "150+",
+      "figure_label": "companies on private servers",
+      "stack": "Node.js, TypeScript, Vue, Next.js, MongoDB, Docker, Android"
+    },
+    {
+      "company": "Vee, AI for Good",
+      "url": "https://vee.com/",
+      "period": "Sep 2024 to Sep 2026",
+      "role": "Team Lead, Senior Full Stack Developer · New York, remote",
+      "summary": "Promoted to team lead after four months, I led 3 developers on Donna, an AI agent for nonprofits, and designed its core architecture of event-driven microservices. I also built and extended Maggie, the AI agent that runs nonprofits’ social media.",
+      "stack": "Next.js, Node.js, NestJS, GraphQL, Google Cloud (GKE), ArgoCD, Terraform"
+    },
+    {
+      "company": "EF Education First",
+      "url": "https://www.ef.com/",
+      "period": "Apr 2023 to Sep 2024",
+      "role": "Senior Full Stack Developer · Zurich, remote",
+      "summary": "Web applications for more than 500,000 users. On the rebranded Destination Pages we cut load times by 32%, made page builds 4 times faster and took about 0.5 seconds off mean API latency.",
+      "figure": "32%",
+      "figure_label": "faster page loads",
+      "stack": "Next.js, TypeScript, Tailwind CSS, Node.js, AWS, Terraform, Storyblok"
+    },
+    {
+      "company": "Crowdlinker",
+      "period": "Jun 2021 to Apr 2023",
+      "role": "Senior Full Stack Developer · Toronto, remote",
+      "summary": "Web and mobile apps for MLSE (engagement up about 20%), Yumba (restaurant orders up about 16%) and Omstars (retention up about 25%), from the frontend to the microservices behind it.",
+      "figure": "+25%",
+      "figure_label": "user retention for Omstars",
+      "stack": "Next.js, React Native, TypeScript, Node.js, AWS Serverless"
+    },
+    {
+      "company": "VieConnect",
+      "period": "Apr 2017 to Jun 2021",
+      "role": "Founding Full Stack Engineer, Team Lead · Toulouse, hybrid",
+      "summary": "I led development of SECCO, a connected care platform: web app, mobile app, event-driven backend and a metrics collector on small devices in each home. Team lead from June 2018, I hired and managed 8 developers and ran CI/CD and IT.",
+      "figure": "80+",
+      "figure_label": "nursing homes in France",
+      "stack": "React, React Native, Node.js, AWS Lambda, Raspberry Pi"
+    }
+  ],
+  "earlier_jobs": [
+    {
+      "company": "Greek Army",
+      "period": "Dec 2015 to Aug 2016",
+      "role": "IT Administrator",
+      "summary": "During military service I looked after the computers, servers and network of the Klisaris camp in Serres."
+    },
+    {
+      "company": "University of Ioannina",
+      "period": "Dec 2013 to Dec 2015",
+      "role": "Graduate Teaching Assistant",
+      "summary": "Computational Mathematics (2013 to 2014) and Probability & Statistics (2014 to 2015), in the Computer Science and Engineering Department."
+    },
+    {
+      "company": "Terracom Informatics",
+      "period": "Nov 2014 to Mar 2015",
+      "role": "Android & Web Developer · Ioannina",
+      "summary": "I built QR-PTT, a push-to-talk Android app for guards and lone workers, and worked on the QR-PTT and QR-Patrol websites."
+    },
+    {
+      "company": "Zosimea Public Historical Library",
+      "period": "Feb 2014 to Jun 2014",
+      "role": "IT and Security Specialist, volunteer",
+      "summary": "Network security for the library’s computers and tablets, plus daily IT support."
+    }
+  ],
+  "projects": [
+    {
+      "image": "vee-maggie-ai-agent",
+      "name": "Maggie, for Vee",
+      "url": "https://vee.com/",
+      "summary": "AI agent that writes and manages social media for nonprofits."
+    },
+    {
+      "image": "vee-grant-ai-agent",
+      "name": "Grant, for Vee",
+      "url": "https://vee.com/",
+      "summary": "AI agent that finds and writes grant applications."
+    },
+    {
+      "image": "ef-education-first",
+      "name": "EF Destination Pages",
+      "url": "https://www.ef.com/",
+      "summary": "Rebranded destination pages for many markets, rebuilt for speed."
+    },
+    {
+      "image": "yumba-meal-delivery",
+      "name": "Yumba",
+      "url": "https://www.yumba.ca/",
+      "summary": "Chef-cooked meal delivery in Toronto, built with Next.js, Node.js and AWS."
+    },
+    {
+      "image": "omstars-yoga-app",
+      "name": "Omstars",
+      "url": "https://apps.apple.com/us/app/omstars-yoga-school/id1514488600",
+      "summary": "Yoga and meditation app built with React Native, with subscriptions and single purchases."
+    },
+    {
+      "image": "secco-vieconnect",
+      "name": "SECCO, for VieConnect",
+      "summary": "Daily routines, alerts and vital signs from worn sensors, for nurses in French nursing homes."
+    },
+    {
+      "image": "dropshop-gumball-3000",
+      "name": "Dropshop for Gumball 3000",
+      "summary": "White-label NFT marketplace for MLSE, used by Gumball 3000 for its May 2022 launch."
+    },
+    {
+      "image": "find-phone-country",
+      "name": "Find Phone Country",
+      "url": "https://play.google.com/store/apps/details?id=com.theofilos.chamalis.findphonecountry",
+      "summary": "My free, ad-free Android app that tells you where a number is from."
+    }
+  ],
+  "open_source": [
+    {
+      "repo": "mongodb-slim",
+      "name": "mongodb-slim",
+      "summary": "A drop-in MongoDB image, less than half the size of the official one. Pulled more than 8,900 times from Docker Hub."
+    },
+    {
+      "repo": "jvm-upgrade",
+      "name": "jvm-upgrade",
+      "summary": "Finds and applies library upgrades in Java, Kotlin and Android projects, with changelogs. Run npx jvm-upgrade."
+    },
+    {
+      "repo": "intel-ipu7-webcam-linux-bridge-fix",
+      "name": "Intel IPU webcam bridge",
+      "summary": "Makes the webcams in recent Intel laptops work in Zoom, Teams and Discord on Linux."
+    },
+    {
+      "repo": "Find-Phone-Country",
+      "name": "Find Phone Country",
+      "summary": "The source of my Android app that looks up the country and carrier of a number."
+    },
+    {
+      "repo": "EVO-PTT",
+      "name": "EVO PTT for Android",
+      "summary": "The early open-source version of the app that became EVO PTT."
+    }
+  ],
+  "skills": {
+    "Languages": "TypeScript, JavaScript, Python, Java, SQL, Bash",
+    "Frontend": "React, Next.js, Vue, Tailwind CSS",
+    "Mobile": "React Native, Ionic React, Android",
+    "Backend": "Node.js, NestJS, FastAPI, GraphQL, REST",
+    "Databases": "PostgreSQL, MongoDB, MySQL, DynamoDB, InfluxDB",
+    "Cloud": "AWS, Google Cloud, Docker, Kubernetes, Terraform, ArgoCD, Helm",
+    "AI": "LangGraph, LangChain, OpenAI, Anthropic, Gemini",
+    "Design": "Figma, Photoshop, Illustrator"
+  }
+}

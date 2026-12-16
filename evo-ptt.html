@@ -1,61 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>How I Built EVO PTT, a Push-to-Talk App for Business Teams</title>
-<meta name="description" content="How EVO PTT works, by founder Theofilos Chamalis: an Android push-to-talk app, a browser dispatch console and one private voice server per company.">
-<meta name="author" content="Theofilos Chamalis">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="https://www.cs.uoi.gr/~thchama/evo-ptt.html">
-<link rel="icon" href="images/favicon.png" type="image/png">
-<meta name="theme-color" content="#14163a">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Theofilos Chamalis">
-<meta property="og:title" content="How I built EVO PTT, a push-to-talk app for business teams">
-<meta property="og:description" content="An Android app, a browser dispatch console and one private voice server per company. In daily field use since 2017.">
-<meta property="og:url" content="https://www.cs.uoi.gr/~thchama/evo-ptt.html">
-<meta property="og:image" content="https://www.cs.uoi.gr/~thchama/img/share-evo-ptt.jpg">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="EVO PTT dispatch console and Android push-to-talk app">
-<meta name="twitter:card" content="summary_large_image">
+<meta
+name="description"
+content="How EVO PTT works, by founder Theofilos Chamalis: an Android push-to-talk app, a browser dispatch console and one private voice server per company."
+/>
+<meta name="author" content="Theofilos Chamalis" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://www.cs.uoi.gr/~thchama/evo-ptt.html" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+<meta name="theme-color" content="#14163a" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Theofilos Chamalis" />
+<meta property="og:title" content="How I built EVO PTT, a push-to-talk app for business teams" />
+<meta
+property="og:description"
+content="An Android app, a browser dispatch console and one private voice server per company. In daily field use since 2017."
+/>
+<meta property="og:url" content="https://www.cs.uoi.gr/~thchama/evo-ptt.html" />
+<meta property="og:image" content="https://www.cs.uoi.gr/~thchama/img/share-evo-ptt.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="EVO PTT dispatch console and Android push-to-talk app" />
+<meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.cs.uoi.gr/~thchama/evo-ptt.html#article","headline":"How I built EVO PTT, a push-to-talk app for business teams","url":"https://www.cs.uoi.gr/~thchama/evo-ptt.html","mainEntityOfPage":"https://www.cs.uoi.gr/~thchama/evo-ptt.html","image":"https://www.cs.uoi.gr/~thchama/img/share-evo-ptt.jpg","datePublished":"2026-12-16","dateModified":"2026-12-16","inLanguage":"en","author":{"@id":"https://www.cs.uoi.gr/~thchama/#person"},"publisher":{"@id":"https://www.cs.uoi.gr/~thchama/#person"},"about":{"@id":"https://evoptt.com/#software"},"isPartOf":{"@id":"https://www.cs.uoi.gr/~thchama/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Theofilos Chamalis","item":"https://www.cs.uoi.gr/~thchama/"},{"@type":"ListItem","position":2,"name":"How I built EVO PTT","item":"https://www.cs.uoi.gr/~thchama/evo-ptt.html"}]},{"@type":"WebSite","@id":"https://www.cs.uoi.gr/~thchama/#website","url":"https://www.cs.uoi.gr/~thchama/","name":"Theofilos Chamalis","inLanguage":"en","publisher":{"@id":"https://www.cs.uoi.gr/~thchama/#person"}},{"@type":"Person","@id":"https://www.cs.uoi.gr/~thchama/#person","name":"Theofilos Chamalis","givenName":"Theofilos","familyName":"Chamalis","url":"https://www.cs.uoi.gr/~thchama/","image":"https://www.cs.uoi.gr/~thchama/img/theofilos-chamalis.webp","jobTitle":"Senior Full Stack AI Developer","description":"Senior full stack AI developer at Newcode and founder of EVO PTT, a push-to-talk app for business teams.","email":"mailto:theofxam@gmail.com","telephone":"+306987689966","address":{"@type":"PostalAddress","addressLocality":"Thessaloniki","addressCountry":"GR"},"worksFor":[{"@type":"Organization","name":"Newcode","url":"https://newcode.ai/"},{"@id":"https://evolvium.evoptt.com/#organization"}],"alumniOf":{"@type":"CollegeOrUniversity","name":"University of Ioannina","url":"https://www.uoi.gr/"},"knowsLanguage":["el","en"],"knowsAbout":["AI agents","LangGraph","FastAPI","Push-to-talk over cellular","Real-time voice","TypeScript","React","Next.js","Node.js","NestJS","React Native","Python","Google Cloud","AWS","Kubernetes"],"sameAs":["https://www.linkedin.com/in/theofiloschamalis","https://github.com/Theofilos-Chamalis","https://stackoverflow.com/users/2787828/amadeusx","https://gitlab.com/theofxam","https://portfolio.evoptt.com/"]},{"@type":"Organization","@id":"https://evolvium.evoptt.com/#organization","name":"Evolvium Solutions","legalName":"Evolvium Solutions Ltd","url":"https://evolvium.evoptt.com/","founder":{"@id":"https://www.cs.uoi.gr/~thchama/#person"}},{"@type":"SoftwareApplication","@id":"https://evoptt.com/#software","name":"EVO PTT","url":"https://evoptt.com/","applicationCategory":"CommunicationApplication","applicationSubCategory":"Push to Talk","operatingSystem":"Android, Web","description":"Push-to-talk app for business teams with GPS tracking, SOS alerts and a live web dispatch console.","author":{"@id":"https://www.cs.uoi.gr/~thchama/#person"},"publisher":{"@id":"https://evolvium.evoptt.com/#organization"},"sameAs":["https://play.google.com/store/apps/details?id=com.theofilos.chamalis.evoptt","https://github.com/Theofilos-Chamalis/EVO-PTT","https://www.g2.com/products/evo-ptt/reviews"],"offers":{"@type":"AggregateOffer","priceCurrency":"EUR","lowPrice":"165","url":"https://evoptt.com/pricing"}}]}</script>
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}@font-face{font-family:AF;src:local("Arial"),local("Roboto");size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}@font-face{font-family:AH;src:local("Arial Bold"),local("Roboto Bold");font-weight:700 800;size-adjust:120.4%;ascent-override:72.9%;descent-override:17.4%;line-gap-override:0%}:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1029);--alt:light-dark(#eff1f9,#14163a);--ink:light-dark(#14163a,#eceefb);--mut:light-dark(#555a7d,#a9aed3);--line:light-dark(#d5d9ec,#2c3066);--link:light-dark(#3f49b5,#a5adff);--red:#d92b27;--deep:#14163a;--peri:#8f9aff}*{box-sizing:border-box;min-width:0}html{font-size:max(100%,calc(47.8% + .58vw));scroll-behavior:smooth;scroll-padding-top:4.25rem;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Archivo,AF,Arial,sans-serif;overflow-x:clip}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}h1,h2{font-family:Archivo,AH,AF,Arial,sans-serif;font-stretch:118%;font-weight:750;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}h1{font-size:clamp(2.375rem,6vw,4.25rem)}h2{font-size:clamp(1.8125rem,3.9vw,2.875rem)}h3{font-size:1.25rem;line-height:1.3;font-weight:700}p{max-width:66ch;text-wrap:pretty}a{color:var(--link);text-underline-offset:3px}img,svg{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid var(--peri);outline-offset:3px;border-radius:.25rem}.band{padding:clamp(3.25rem,7vw,6.25rem) max(5vw,1.125rem)}.in{max-width:75rem;margin:auto}.alt{background:var(--alt)}.lead{font-size:clamp(1.125rem,1.6vw,1.3125rem);line-height:1.5}.mut{color:var(--mut)}.gap>*+*{margin-top:1rem}.gap>.row{margin-top:1.75rem}.skip{position:absolute;left:-999px}.skip:focus{left:.75rem;top:.75rem;z-index:9;background:#fff;color:#14163a;padding:.625rem 1rem}.btn{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.375rem;border-radius:1.5rem;font-weight:700;text-decoration:none;background:#fff;color:var(--deep)}.btn.o{background:none;color:#fff;box-shadow:inset 0 0 0 2px currentColor}.btn.r{background:var(--red);color:#fff}.row{display:flex;flex-wrap:wrap;gap:.75rem}.dark{background:var(--deep);color:#fff;--link:#b9c0ff;--mut:#b9bedf;--line:#343a78}nav{position:sticky;top:0;z-index:5;background:var(--deep)}nav .in{display:flex;gap:.25rem 1.375rem;align-items:center;padding:0 max(5vw,1.125rem);max-width:calc(75rem + 10vw);overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-size:.9375rem;line-height:3.5rem}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:750;font-stretch:112%;margin-right:auto;padding-right:.875rem}.hero{padding-top:clamp(2.25rem,5vw,4.5rem);padding-bottom:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) clamp(11.875rem,24vw,18.75rem);gap:clamp(1.5rem,5vw,5rem);align-items:center}.hero .row{margin-top:1.625rem}.hero .lead{margin-top:1.125rem;max-width:52ch}.me{width:100%;border-radius:50%;box-shadow:0 0 0 .375rem var(--deep),0 0 0 .625rem var(--peri)}.wave{width:100vw;max-width:none;margin:clamp(.75rem,2vw,1.75rem) calc(50% - 50vw) 0;height:max(10.625rem,23.4vw)}.wave text{fill:#fff;font-weight:600;text-anchor:middle}.b{fill:var(--peri);transform-box:fill-box;transform-origin:center;animation:v 2.4s ease-in-out infinite}@keyframes v{50%{transform:scaleY(.5)}}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,4vw,3.5rem)}.three>div{display:flex;flex-direction:column;gap:.75rem;align-items:flex-start}.three h2{font-size:clamp(1.4375rem,2vw,1.6875rem)}.go{font-weight:700;display:flex;flex-wrap:wrap;gap:.25rem 1.375rem;margin-top:auto;padding-top:.375rem}.go a{line-height:2rem}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,5vw,4.5rem)}.red{background:var(--red);color:#fff;--link:#fff}.red .two{align-items:center}.shot{position:relative;padding-bottom:1.625rem}.shot>:first-child{border-radius:.625rem;width:92%;box-shadow:0 .875rem 2.125rem #5a0b0966}.shot .ph{position:absolute;right:0;bottom:0;width:25%;border-radius:9% / 5%}.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:clamp(2rem,4vw,3.5rem);padding-top:1.625rem;border-top:2px solid #ffffff73}.figs dt{font-size:.9375rem}.figs dd,.big{font-size:clamp(1.75rem,3.6vw,2.875rem);font-weight:750;font-stretch:118%;line-height:1.1;font-variant-numeric:tabular-nums}.figs div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.jobs{margin-top:clamp(1.5rem,3vw,2.75rem)}.jobs li{display:grid;grid-template-columns:9.375rem minmax(0,1fr) 11.875rem;gap:.5rem 2.25rem;padding:1.75rem 0;border-top:1px solid var(--line)}.jobs time,.jobs .when{font-size:.9375rem;color:var(--mut);line-height:1.75}.jobs .role{font-weight:600;color:var(--mut);margin-bottom:.625rem}.jobs .st{font-size:.9375rem;color:var(--mut);margin-top:.5rem}.jobs .big{font-size:clamp(1.625rem,2.8vw,2.25rem);color:var(--link)}.jobs .big+span{font-size:.9375rem;color:var(--mut);display:block;line-height:1.4}details{border-top:1px solid var(--line);padding-top:.25rem}summary{cursor:pointer;font-weight:700;min-height:3rem;line-height:3rem}details .jobs{margin-top:0}.work{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.125rem 1.5rem;margin-top:2.25rem}.work img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:.5rem;margin-bottom:.875rem;background:var(--line)}.work p{font-size:.96875rem;line-height:1.5;color:var(--mut)}.oss{margin-top:2rem}.oss li{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:.25rem 2.25rem;padding:1.25rem 0;border-top:1px solid var(--line)}.oss a{font-size:1.25rem;font-weight:700}.sk{margin-top:1.625rem}.sk div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.6875rem 0;border-top:1px solid var(--line)}.sk dt{font-weight:700}.ed li{padding:.875rem 0;border-top:1px solid var(--line)}.ed{margin-top:1.625rem}form{display:grid;gap:.875rem}label{font-weight:600;font-size:.9375rem;display:grid;gap:.375rem}input,textarea{font:1rem/1.5 Archivo,AF,Arial,sans-serif;width:100%;min-height:3rem;padding:.6875rem .875rem;border:0;border-radius:.5rem;background:#fff;color:#14163a}textarea{min-height:9.375rem;resize:vertical}button{border:0;font:700 1.0625rem Archivo,AF,Arial,sans-serif;cursor:pointer;justify-self:start}.hp{position:absolute;left:-9999px}.who{font-size:1.1875rem;margin-top:1.375rem}.who li{padding:.3125rem 0}footer{padding:1.625rem max(5vw,1.125rem);background:var(--deep);color:#b9bedf;font-size:.9375rem;border-top:1px solid #343a78}footer a{color:#fff;margin-right:1.125rem;display:inline-block;line-height:2rem}time{white-space:nowrap}footer .in{display:flex;flex-wrap:wrap;gap:.5rem 1.875rem;justify-content:space-between}.prose{max-width:47.5rem;margin:auto}.prose h2{margin:3.5rem 0 1.125rem;font-size:clamp(1.5625rem,3vw,2.125rem)}.prose h3{margin:1.75rem 0 .375rem}.prose p+p{margin-top:1rem}.prose li h3{margin-top:.5rem}.prose ul{margin:1rem 0}.prose ul li{padding:.625rem 0;border-top:1px solid var(--line)}@media(max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.work{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:9.25rem minmax(0,1fr)}.jobs .num{grid-column:2}}@media(max-width:860px){nav .y{display:none}}@media(max-width:720px){.two,.oss li{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr)}.me{width:8.25rem;order:-1;margin:.625rem 0 0 .625rem}nav .x{display:none}nav .in{gap:.25rem clamp(.625rem,4.6vw,1.375rem);justify-content:space-between}nav a:first-child{margin-right:0;padding-right:0}.wave text{display:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr)}.jobs .num{grid-column:1;margin-top:.5rem}.sk div{grid-template-columns:6rem minmax(0,1fr)}}@media(max-width:350px){nav a{font-size:.84375rem}nav .in{gap:.25rem .5rem}}@media(max-width:460px){.work{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.b{animation:none}html{scroll-behavior:auto}}@media print{nav,form,.wave{display:none}.dark,.red{background:none;color:#000;--link:#000}}.nb{white-space:nowrap}.h1s{font-size:clamp(2.125rem,4.6vw,3.375rem)}</style>
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+<style>@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}@font-face{font-family:AF;src:local("Arial"),local("Roboto");size-adjust:98%;ascent-override:89.5%;descent-override:21.4%;line-gap-override:0%}@font-face{font-family:AH;src:local("Arial Bold"),local("Roboto Bold");font-weight:700 800;size-adjust:120.4%;ascent-override:72.9%;descent-override:17.4%;line-gap-override:0%}:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1029);--alt:light-dark(#eff1f9,#14163a);--ink:light-dark(#14163a,#eceefb);--mut:light-dark(#555a7d,#a9aed3);--line:light-dark(#d5d9ec,#2c3066);--link:light-dark(#3f49b5,#a5adff);--red:#d92b27;--deep:#14163a;--peri:#8f9aff}*{box-sizing:border-box;min-width:0}html{font-size:max(100%,calc(47.8% + 0.58vw));scroll-behavior:smooth;scroll-padding-top:4.25rem;-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.6 Archivo,AF,Arial,sans-serif;overflow-x:clip}h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}h1,h2{font-family:Archivo,AH,AF,Arial,sans-serif;font-stretch:118%;font-weight:750;line-height:1.06;letter-spacing:-0.015em;text-wrap:balance}h1{font-size:clamp(2.375rem,6vw,4.25rem)}h2{font-size:clamp(1.8125rem,3.9vw,2.875rem)}h3{font-size:1.25rem;line-height:1.3;font-weight:700}p{max-width:66ch;text-wrap:pretty}a{color:var(--link);text-underline-offset:3px}img,svg{display:block;max-width:100%;height:auto}:focus-visible{outline:3px solid var(--peri);outline-offset:3px;border-radius:0.25rem}.band{padding:clamp(3.25rem,7vw,6.25rem) max(5vw,1.125rem)}.in{max-width:75rem;margin:auto}.alt{background:var(--alt)}.lead{font-size:clamp(1.125rem,1.6vw,1.3125rem);line-height:1.5}.gap > * + *{margin-top:1rem}.gap > .row{margin-top:1.75rem}.skip{position:absolute;left:-999px}.skip:focus{left:0.75rem;top:0.75rem;z-index:9;background:#fff;color:#14163a;padding:0.625rem 1rem}.btn{display:inline-flex;align-items:center;min-height:3rem;padding:0 1.375rem;border-radius:1.5rem;font-weight:700;text-decoration:none;background:#fff;color:var(--deep)}.btn-outline{background:none;color:#fff;box-shadow:inset 0 0 0 2px currentColor}.btn-red{background:var(--red);color:#fff}.row{display:flex;flex-wrap:wrap;gap:0.75rem}.dark{background:var(--deep);color:#fff;--link:#b9c0ff;--mut:#b9bedf;--line:#343a78}nav{position:sticky;top:0;z-index:5;background:var(--deep)}nav .in{display:flex;gap:0.25rem 1.375rem;align-items:center;padding:0 max(5vw,1.125rem);max-width:calc(75rem + 10vw);overflow-x:auto;scrollbar-width:none}nav a{flex:none;color:#fff;text-decoration:none;font-size:0.9375rem;line-height:3.5rem}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:750;font-stretch:112%;margin-right:auto;padding-right:0.875rem}.hero{padding-block:0;overflow:hidden}.hero .in{display:grid;grid-template-columns:minmax(0,1fr) min(26.875rem,36vw);gap:clamp(1.75rem,5vw,4.5rem);align-items:end}.intro{align-self:center;padding-block:clamp(2.5rem,6vw,6rem)}.intro .lead{margin-top:1.25rem;max-width:46ch}.intro .row{margin-top:1.875rem}.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:1.25rem 1.25rem 0 0;margin-top:clamp(1.5rem,4vw,3.5rem)}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.75rem,4vw,3.5rem)}.three > div{display:flex;flex-direction:column;gap:0.75rem;align-items:flex-start}.three h2{font-size:clamp(1.4375rem,2vw,1.6875rem)}.links{font-weight:700;display:flex;flex-wrap:wrap;gap:0.25rem 1.375rem;margin-top:auto;padding-top:0.375rem}.links a{line-height:2rem}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.75rem,5vw,4.5rem)}.red{background:var(--red);color:#fff;--link:#fff}.red .two{align-items:center}.shot{position:relative;padding-bottom:1.625rem}.shot > :first-child{border-radius:0.625rem;width:92%;box-shadow:0 0.875rem 2.125rem #5a0b0966}.shot .phone{position:absolute;right:0;bottom:0;width:25%;border-radius:9% / 5%}.figures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem;margin-top:clamp(2rem,4vw,3.5rem);padding-top:1.625rem;border-top:2px solid #ffffff73}.figures dt{font-size:0.9375rem}.figures dd,.big{font-size:clamp(1.75rem,3.6vw,2.875rem);font-weight:750;font-stretch:118%;line-height:1.1;font-variant-numeric:tabular-nums}.figures div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.jobs{margin-top:clamp(1.5rem,3vw,2.75rem)}.jobs li{display:grid;grid-template-columns:9.375rem minmax(0,1fr) 11.875rem;gap:0.5rem 2.25rem;padding:1.75rem 0;border-top:1px solid var(--line)}.jobs time,.jobs .when{font-size:0.9375rem;color:var(--mut);line-height:1.75}.jobs .role{font-weight:600;color:var(--mut);margin-bottom:0.625rem}.jobs .stack{font-size:0.9375rem;color:var(--mut);margin-top:0.5rem}.jobs .big{font-size:clamp(1.625rem,2.8vw,2.25rem);color:var(--link)}.jobs .big + span{font-size:0.9375rem;color:var(--mut);display:block;line-height:1.4}details{border-top:1px solid var(--line);padding-top:0.25rem}summary{cursor:pointer;font-weight:700;min-height:3rem;line-height:3rem}details .jobs{margin-top:0}.projects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.125rem 1.5rem;margin-top:2.25rem}.projects img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-radius:0.5rem;margin-bottom:0.875rem;background:var(--line)}.projects p{font-size:0.96875rem;line-height:1.5;color:var(--mut)}.repos{margin-top:2rem}.repos li{display:grid;grid-template-columns:minmax(0,20rem) minmax(0,1fr);gap:0.25rem 2.25rem;padding:1.25rem 0;border-top:1px solid var(--line)}.repos a{font-size:1.25rem;font-weight:700}.skills{margin-top:1.625rem}.skills div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:0.6875rem 0;border-top:1px solid var(--line)}.skills dt{font-weight:700}.education li{padding:0.875rem 0;border-top:1px solid var(--line)}.education{margin-top:1.625rem}form{display:grid;gap:0.875rem}label{font-weight:600;font-size:0.9375rem;display:grid;gap:0.375rem}input,textarea{font:1rem/1.5 Archivo,AF,Arial,sans-serif;width:100%;min-height:3rem;padding:0.6875rem 0.875rem;border:0;border-radius:0.5rem;background:#fff;color:#14163a}textarea{min-height:9.375rem;resize:vertical}button{border:0;font:700 1.0625rem Archivo,AF,Arial,sans-serif;cursor:pointer;justify-self:start}.trap{position:absolute;left:-9999px}.contact-list{font-size:1.1875rem;margin-top:1.375rem}.contact-list li{padding:0.3125rem 0}footer{padding:1.625rem max(5vw,1.125rem);background:var(--deep);color:#b9bedf;font-size:0.9375rem;border-top:1px solid #343a78}footer a{color:#fff;margin-right:1.125rem;display:inline-block;line-height:2rem}time{white-space:nowrap}footer .in{display:flex;flex-wrap:wrap;gap:0.5rem 1.875rem;justify-content:space-between}.prose{max-width:47.5rem;margin:auto}.prose h2{margin:3.5rem 0 1.125rem;font-size:clamp(1.5625rem,3vw,2.125rem)}.prose h3{margin:1.75rem 0 0.375rem}.prose p + p{margin-top:1rem}.prose li h3{margin-top:0.5rem}.prose ul{margin:1rem 0}.prose ul li{padding:0.625rem 0;border-top:1px solid var(--line)}@media (max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:9.25rem minmax(0,1fr)}.jobs .figure{grid-column:2}}@media (max-width:860px){nav .extra{display:none}}@media (max-width:720px){.two,.repos li{grid-template-columns:minmax(0,1fr)}.hero .in{grid-template-columns:minmax(0,1fr);gap:0}.intro{padding-block:2.25rem 1.875rem}.portrait{width:78%;margin:0 auto}nav .wide-only{display:none}nav .in{gap:0.25rem clamp(0.625rem,4.6vw,1.375rem);justify-content:space-between}nav a:first-child{margin-right:0;padding-right:0}.figures{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs li{grid-template-columns:minmax(0,1fr)}.jobs .figure{grid-column:1;margin-top:0.5rem}.skills div{grid-template-columns:6rem minmax(0,1fr)}}@media (max-width:350px){nav a{font-size:0.84375rem}nav .in{gap:0.25rem 0.5rem}}@media (max-width:460px){.projects{grid-template-columns:minmax(0,1fr)}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{nav,form{display:none}.dark,.red{background:none;color:#000;--link:#000}}.no-break{white-space:nowrap}.title-small{font-size:clamp(2.125rem,4.6vw,3.375rem)}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav aria-label="Main"><div class="in"><a href="./">Theofilos Chamalis</a><a class="x" href="./#experience">Experience</a><a class="x" href="./#projects">Projects</a><a href="./#contact">Contact</a><a href="https://evoptt.com/">evoptt.com</a></div></nav>
+<nav aria-label="Main">
+<div class="in">
+<a href="./">Theofilos Chamalis</a><a class="wide-only" href="./#experience">Experience</a
+><a class="wide-only" href="./#projects">Projects</a><a href="./#contact">Contact</a><a href="https://evoptt.com/">evoptt.com</a>
+</div>
+</nav>
 <main id="main">
-<header class="band red"><div class="in two"><div class="gap"><h1 class="h1s">How I built EVO PTT</h1>
-<p class="lead">EVO PTT is a push-to-talk app for business teams. It turns Android phones and rugged radios into a private walkie-talkie network, with a live dispatch console in the browser. It has been in daily field use since 2017, and more than 150 companies run on it.</p>
-<div class="row"><a class="btn" href="https://evoptt.com/">Visit evoptt.com</a><a class="btn o" href="https://evoptt.com/login/manager">Try the free demo</a></div></div>
-<div class="shot"><img src="img/evo-ptt-dispatch-console-1012.webp" srcset="img/evo-ptt-dispatch-console-560.webp 560w,img/evo-ptt-dispatch-console-1012.webp 1012w" sizes="(max-width:720px) 85vw,(max-width:1440px) 520px,30vw" width="1012" height="689"  alt="EVO PTT web dispatch console with live team, SOS alerts and event history"><img class="ph" src="img/evo-ptt-android-app-300.webp" width="300" height="541"  alt="EVO PTT Android push-to-talk app while a user is talking"></div></div></header>
-<article class="band"><div class="prose">
-<p class="lead">By <a href="./">Theofilos Chamalis</a>, founder and CTO of <a href="https://evolvium.evoptt.com/">Evolvium Solutions</a>. Updated <time datetime="2026-12-16">16 December 2026</time>.</p>
+<header class="band red">
+<div class="in two">
+<div class="gap">
+<h1 class="title-small">How I built EVO PTT</h1>
+<p class="lead">
+EVO PTT is a push-to-talk app for business teams. It turns Android phones and rugged radios into a private walkie-talkie
+network, with a live dispatch console in the browser. It has been in daily field use since 2017, and more than 150 companies
+run on it.
+</p>
+<div class="row">
+<a class="btn" href="https://evoptt.com/">Visit evoptt.com</a
+><a class="btn btn-outline" href="https://evoptt.com/login/manager">Try the free demo</a>
+</div>
+</div>
+<div class="shot"><img src="img/evo-ptt-dispatch-console-1012.webp" srcset="img/evo-ptt-dispatch-console-560.webp 560w,img/evo-ptt-dispatch-console-1012.webp 1012w" sizes="(max-width:720px) 85vw,(max-width:1440px) 520px,30vw" width="1012" height="689" alt="EVO PTT web dispatch console with live team, SOS alerts and event history"><img class="phone" src="img/evo-ptt-android-app-300.webp" width="300" height="541" alt="EVO PTT Android push-to-talk app while a user is talking"></div>
+</div>
+</header>
+<article class="band">
+<div class="prose">
+<p class="lead">
+By <a href="./">Theofilos Chamalis</a>, founder and CTO of <a href="https://evolvium.evoptt.com/">Evolvium Solutions</a>.
+Updated <time datetime="2026-12-16">16 December 2026</time>.
+</p>
 <h2>Where it started</h2>
-<p>My first push-to-talk app was QR-PTT, an Android client I built at Terracom Informatics in Ioannina between 2014 and 2015. In October 2016 I founded Evolvium Solutions and started EVO PTT, for teams that need to talk all day and need someone watching over them while they do.</p>
-<p>It went into daily field use in 2017. The company grew to serve clients including TITAN Group, Jio Mobile and the Department of Security in Thailand. For TITAN, the largest cement producer in Greece, we built a custom version for its security service. Since 2023 a team runs daily operations, while I lead the architecture and keep building the platform.</p>
+<p>
+My first push-to-talk app was QR-PTT, an Android client I built at Terracom Informatics in Ioannina between 2014 and 2015. In
+October 2016 I founded Evolvium Solutions and started EVO PTT, for teams that need to talk all day and need someone watching
+over them while they do.
+</p>
+<p>
+It went into daily field use in 2017. The company grew to serve clients including TITAN Group, Jio Mobile and the Department of
+Security in Thailand. For TITAN, the largest cement producer in Greece, we built a custom version for its security service.
+Since 2023 a team runs daily operations, while I lead the architecture and keep building the platform.
+</p>
 <h2>How EVO PTT works</h2>
 <ul>
-<li><h3>One voice server per company</h3><p>Each company gets its own isolated Docker container running the open-source Mumble voice server. Customers never share a server, and a company can run everything on its own hardware as a <a href="https://evoptt.com/self-hosted-ptt-server">self-hosted push-to-talk server</a>.</p></li>
-<li><h3>Voice that survives a bad signal</h3><p>Voice uses the Opus codec, capped at 11 kbps. With overhead, someone talking uses about 16 kbps, which is why <a href="https://evoptt.com/push-to-talk-over-cellular">push-to-talk over cellular</a> still works on 2G. Voice is encrypted with OCB-AES128 and everything else travels over TLS.</p></li>
-<li><h3>A small Android app</h3><p>The app is under 20 MB and runs on Android 7.0 and newer. It supports the hardware talk and SOS keys on <a href="https://evoptt.com/devices">rugged PoC radios</a> and can start when the device boots. There are no ads and no analytics SDKs.</p></li>
-<li><h3>Dispatch from a browser</h3><p>The <a href="https://evoptt.com/dispatch-console">PTT dispatch console</a> shows who is online, who is talking and where they are. Dispatchers can move or mute people, answer SOS alerts and export the event history to CSV.</p></li>
-<li><h3>Safety in the field</h3><p>Phones report their location every 30 seconds while a user is signed in, with <a href="https://evoptt.com/gps-tracking-sos">GPS tracking, one-tap SOS</a>, low-battery and stale-GPS warnings. Voice recording and photo or video sharing are optional.</p></li>
+<li>
+<h3>One voice server per company</h3>
+<p>
+Each company gets its own isolated Docker container running the open-source Mumble voice server. Customers never share a
+server, and a company can run everything on its own hardware as a
+<a href="https://evoptt.com/self-hosted-ptt-server">self-hosted push-to-talk server</a>.
+</p>
+</li>
+<li>
+<h3>Voice that survives a bad signal</h3>
+<p>
+Voice uses the Opus codec, capped at 11 kbps. With overhead, someone talking uses about 16 kbps, which is why
+<a href="https://evoptt.com/push-to-talk-over-cellular">push-to-talk over cellular</a> still works on 2G. Voice is encrypted
+with OCB-AES128 and everything else travels over TLS.
+</p>
+</li>
+<li>
+<h3>A small Android app</h3>
+<p>
+The app is under 20 MB and runs on Android 7.0 and newer. It supports the hardware talk and SOS keys on
+<a href="https://evoptt.com/devices">rugged PoC radios</a> and can start when the device boots. There are no ads and no
+analytics SDKs.
+</p>
+</li>
+<li>
+<h3>Dispatch from a browser</h3>
+<p>
+The <a href="https://evoptt.com/dispatch-console">PTT dispatch console</a> shows who is online, who is talking and where
+they are. Dispatchers can move or mute people, answer SOS alerts and export the event history to CSV.
+</p>
+</li>
+<li>
+<h3>Safety in the field</h3>
+<p>
+Phones report their location every 30 seconds while a user is signed in, with
+<a href="https://evoptt.com/gps-tracking-sos">GPS tracking, one-tap SOS</a>, low-battery and stale-GPS warnings. Voice
+recording and photo or video sharing are optional.
+</p>
+</li>
 </ul>
 <h2>What it is built with</h2>
-<p>The platform is written in Node.js and TypeScript, with Vue and Next.js for the web, MongoDB for data and Docker for the private servers. The phone app is native Android. I bootstrapped it from the first line of code, and it is profitable.</p>
+<p>
+The platform is written in Node.js and TypeScript, with Vue and Next.js for the web, MongoDB for data and Docker for the private
+servers. The phone app is native Android. I bootstrapped it from the first line of code, and it is profitable.
+</p>
 <h2>Who uses it</h2>
-<p>Mostly <a href="https://evoptt.com/industries/security">security and patrol teams</a>, <a href="https://evoptt.com/industries/logistics">transport and logistics</a>, <a href="https://evoptt.com/industries/construction">construction crews</a>, event staff and people who work alone. Some partners resell it under their own name as a <a href="https://evoptt.com/white-label-push-to-talk">white-label push-to-talk app</a>.</p>
+<p>
+Mostly <a href="https://evoptt.com/industries/security">security and patrol teams</a>,
+<a href="https://evoptt.com/industries/logistics">transport and logistics</a>,
+<a href="https://evoptt.com/industries/construction">construction crews</a>, event staff and people who work alone. Some
+partners resell it under their own name as a
+<a href="https://evoptt.com/white-label-push-to-talk">white-label push-to-talk app</a>.
+</p>
 <h2>Common questions</h2>
-<h3>How much does EVO PTT cost?</h3><p>Hosted plans start at €165 a month for up to 10 users. A one-time Enterprise License costs €2,800 and includes the full source code and unlimited users. See the current <a href="https://evoptt.com/pricing">EVO PTT pricing</a>.</p>
-<h3>Can I try it first?</h3><p>Yes. There is a free <a href="https://evoptt.com/login/manager">public demo of the dashboard</a>, and the Android app is on <a href="https://play.google.com/store/apps/details?id=com.theofilos.chamalis.evoptt">Google Play</a>.</p>
-<h3>Does it work on iPhone?</h3><p>There is no iPhone app yet. The web dashboard works on any device with a modern browser.</p>
-<h3>Is EVO PTT open source?</h3><p>An early version of the Android client is open source on <a href="https://github.com/Theofilos-Chamalis/EVO-PTT">GitHub</a>. The current product is commercial, and its licenses include the source code.</p>
-<h3>How does it compare with Zello?</h3><p>Zello Work charges per user. EVO PTT has flat plans or a one-time license. The details are on the <a href="https://evoptt.com/zello-alternative">EVO PTT vs Zello Work</a> page.</p>
-</div></article>
-<section class="band red"><div class="in gap"><h2>Try it with your own team</h2><p class="lead">Open the demo console in your browser, install the Android app, and talk. If you want a private server or your own brand on it, write to me and I will tell you what it takes.</p>
-<div class="row"><a class="btn" href="https://evoptt.com/login/manager">Try the free demo</a><a class="btn o" href="https://evoptt.com/pricing">See pricing</a><a class="btn o" href="./#contact">Write to me</a></div></div></section></main>
+<h3>How much does EVO PTT cost?</h3>
+<p>
+Hosted plans start at €165 a month for up to 10 users. A one-time Enterprise License costs €2,800 and includes the full source
+code and unlimited users. See the current <a href="https://evoptt.com/pricing">EVO PTT pricing</a>.
+</p>
+<h3>Can I try it first?</h3>
+<p>
+Yes. There is a free <a href="https://evoptt.com/login/manager">public demo of the dashboard</a>, and the Android app is on
+<a href="https://play.google.com/store/apps/details?id=com.theofilos.chamalis.evoptt">Google Play</a>.
+</p>
+<h3>Does it work on iPhone?</h3>
+<p>There is no iPhone app yet. The web dashboard works on any device with a modern browser.</p>
+<h3>Is EVO PTT open source?</h3>
+<p>
+An early version of the Android client is open source on <a href="https://github.com/Theofilos-Chamalis/EVO-PTT">GitHub</a>. The
+current product is commercial, and its licenses include the source code.
+</p>
+<h3>How does it compare with Zello?</h3>
+<p>
+Zello Work charges per user. EVO PTT has flat plans or a one-time license. The details are on the
+<a href="https://evoptt.com/zello-alternative">EVO PTT vs Zello Work</a> page.
+</p>
+</div>
+</article>
+<section class="band red">
+<div class="in gap">
+<h2>Try it with your own team</h2>
+<p class="lead">
+Open the demo console in your browser, install the Android app, and talk. If you want a private server or your own brand on it,
+write to me and I will tell you what it takes.
+</p>
+<div class="row">
+<a class="btn" href="https://evoptt.com/login/manager">Try the free demo</a
+><a class="btn btn-outline" href="https://evoptt.com/pricing">See pricing</a
+><a class="btn btn-outline" href="./#contact">Write to me</a>
+</div>
+</div>
+</section>
+</main>
 <footer><div class="in"><span>© 2026 Theofilos Chamalis</span><span><a href="evo-ptt.html">How I built EVO PTT</a><a href="https://evoptt.com/">EVO PTT push-to-talk</a><a href="https://evolvium.evoptt.com/">Evolvium Solutions</a></span></div></footer>
-</body></html>
+</body>
+</html>
