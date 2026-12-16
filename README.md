@@ -17,7 +17,7 @@ python3 src/build.py
 - `src/build.py`: jobs, projects, open source, skills and structured data
 - `src/index.html`, `src/evo-ptt.html`: page text and metadata
 - `src/site.css`: styles, inlined into both pages
-- `src/cv/cv.typ`: the CV. Build it with [Typst](https://typst.app) and the Source Sans 3 font: `typst compile src/cv/cv.typ Theofilos_Chamalis_CV-2026.pdf`
+- `src/cv/cv.typ`: the CV. Build it with [Typst](https://typst.app) and the Arial font: `typst compile src/cv/cv.typ Theofilos_Chamalis_CV-2026.pdf`
 
 After a content change, update the dates in `sitemap.xml`.
 
